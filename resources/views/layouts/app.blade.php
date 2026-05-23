@@ -10,7 +10,7 @@
 
         @fonts
 
-        @vite(['resources/css/app.css', 'resources/js/app.ts'])
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
  
         <title>{{ config('app.name', 'Laravel') }}</title>
     </head>
