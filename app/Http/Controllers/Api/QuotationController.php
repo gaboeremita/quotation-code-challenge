@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\QuotationRequest;
+use App\Http\Requests\ShowQuotationRequest;
 use App\Models\Quotation;
 use App\Services\QuotationCalculator;
 use App\Traits\ApiResponses;
@@ -41,8 +42,14 @@ class QuotationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Quotation $quotation)
+    public function show(ShowQuotationRequest $request): JsonResponse
     {
-        //
+        $quotation = Quotation::findOrFail($request->validated('id'));
+
+        return $this->success('Quotation retrieved', [
+            'total' => $quotation->total,
+            'currency_id' => $quotation->currency_id,
+            'quotation_id' => $quotation->id,
+        ]);
     }
 }

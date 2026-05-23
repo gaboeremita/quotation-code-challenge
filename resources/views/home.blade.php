@@ -7,7 +7,7 @@
       x-init="init"
       class="w-full max-w-md bg-white p-8 rounded-lg shadow"
     >
-      <h1 class="text-2xl font-semibold mb-6">Quotations</h1>
+      <h1 class="text-2xl font-semibold mb-6">Get New Quotation</h1>
 
       <form
         @submit.prevent="submit"
@@ -123,6 +123,49 @@
           </p>
         </div>
       </template>
+
+      <div class="mt-8 pt-8 border-t">
+        <h2 class="text-xl font-semibold mb-4">Look Up Quotation</h2>
+
+        <form @submit.prevent="fetchQuotation" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Quotation ID</label>
+            <input
+                type="number"
+                x-model="lookupId"
+                min="1"
+                class="w-full border rounded px-3 py-2"
+                required
+            >
+          </div>
+
+          <template x-if="lookupError">
+            <p class="text-red-600 text-sm" x-text="lookupError"></p>
+          </template>
+
+          <button
+              type="submit"
+              :disabled="lookupLoading"
+              class="w-full bg-gray-700 text-white py-2 rounded hover:bg-gray-800 disabled:opacity-50"
+          >
+            <span x-text="lookupLoading ? 'Fetching...' : 'Fetch Quotation'"></span>
+          </button>
+        </form>
+
+        <template x-if="lookupResult">
+          <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded">
+            <h3 class="font-semibold mb-2">Found Quotation</h3>
+            <p class="text-sm">
+              <span class="font-medium">ID:</span>
+              <span x-text="lookupResult.quotation_id"></span>
+            </p>
+            <p class="text-sm">
+              <span class="font-medium">Total:</span>
+              <span x-text="formatCurrency(lookupResult.total, lookupResult.currency_id)"></span>
+            </p>
+          </div>
+        </template>
+      </div>
     </div>
   </div>
 
@@ -138,6 +181,10 @@
         error: null,
         loading: false,
         result: null,
+        lookupId: '',
+        lookupError: null,
+        lookupLoading: false,
+        lookupResult: null,
 
         init() {
           if (!sessionStorage.getItem('token')) {
@@ -223,6 +270,42 @@
             this.error = 'Network error. Please try again.';
           } finally {
             this.loading = false;
+          }
+        },
+
+        async fetchQuotation() {
+          this.lookupLoading = true;
+          this.lookupError = null;
+          this.lookupResult = null;
+
+          try {
+            const response = await fetch(`/api/quotation/${this.lookupId}`, {
+              method: 'GET',
+              headers: {
+                'Accept': 'application/json',
+                'Authorization': `Bearer ${sessionStorage.getItem('token')}`,
+              },
+            });
+
+            const result = await response.json();
+
+            if (response.status === 401) {
+              sessionStorage.removeItem('token');
+              window.location.href = '/login';
+              return;
+            }
+
+            if (!response.ok) {
+              this.lookupError = result.message || 'Could not fetch quotation';
+              return;
+            }
+
+            this.lookupResult = result.data;
+            this.lookupId = '';
+          } catch (err) {
+            this.lookupError = 'Network error. Please try again.';
+          } finally {
+            this.lookupLoading = false;
           }
         },
       };
