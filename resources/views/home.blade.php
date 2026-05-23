@@ -127,26 +127,32 @@
       <div class="mt-8 pt-8 border-t">
         <h2 class="text-xl font-semibold mb-4">Look Up Quotation</h2>
 
-        <form @submit.prevent="fetchQuotation" class="space-y-4">
+        <form
+          @submit.prevent="fetchQuotation"
+          class="space-y-4"
+        >
           <div>
             <label class="block text-sm font-medium mb-1">Quotation ID</label>
             <input
-                type="number"
-                x-model="lookupId"
-                min="1"
-                class="w-full border rounded px-3 py-2"
-                required
+              type="number"
+              x-model="lookupId"
+              min="1"
+              class="w-full border rounded px-3 py-2"
+              required
             >
           </div>
 
           <template x-if="lookupError">
-            <p class="text-red-600 text-sm" x-text="lookupError"></p>
+            <p
+              class="text-red-600 text-sm"
+              x-text="lookupError"
+            ></p>
           </template>
 
           <button
-              type="submit"
-              :disabled="lookupLoading"
-              class="w-full bg-gray-700 text-white py-2 rounded hover:bg-gray-800 disabled:opacity-50"
+            type="submit"
+            :disabled="lookupLoading"
+            class="w-full bg-gray-700 text-white py-2 rounded hover:bg-gray-800 disabled:opacity-50"
           >
             <span x-text="lookupLoading ? 'Fetching...' : 'Fetch Quotation'"></span>
           </button>
