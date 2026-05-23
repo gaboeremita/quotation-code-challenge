@@ -1,20 +1,20 @@
 # AIRO Coding Challenge
 
-A travel insurance quotation API built with Laravel 13, featuring JWT-based authentication, a service-oriented calculation layer, and a minimal Blade + Alpine.js frontend.
+A quotation API built with Laravel 13, featuring JWT-based authentication, a service-oriented calculation layer, and a minimal Blade + Alpine.js frontend.
 
 ## Stack
 
-- PHP 8+
+- PHP 8.4+
 - Laravel 13
 - MySQL
 - [tymon/jwt-auth](https://github.com/tymondesigns/jwt-auth) for JWT authentication
 - Pest for testing
-- Larastan, Pint and prettier for static analysis and code style
+- Phpstan, Pint and prettier for static analysis and code style
 - Tailwind CSS v4 + Alpine.js for the frontend
 
 ## Requirements
 
-- PHP 8.3 or higher
+- PHP 8.4 or higher
 - Composer
 - Node.js 20+
 - MySQL 8+ (or compatible)
